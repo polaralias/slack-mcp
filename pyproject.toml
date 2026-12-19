@@ -5,7 +5,7 @@ description = "FastMCP Python Slack server with direct native Slack session supp
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "fastmcp>=3.1.0",
+  "fastmcp==4.2.3",
   "httpx>=0.28,<1"
 ]
 
@@ -17,4 +17,4 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["backend_runtime", "server", "slack_native"]
+py-modules = ["mcp_oauth", "backend_runtime", "server", "slack_native"]
