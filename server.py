@@ -143,7 +143,12 @@ class StaticApiKeyVerifier(TokenVerifier):
 validate_auth_environment()
 
 api_keys = _load_api_keys()
-auth = StaticApiKeyVerifier(api_keys=api_keys, base_url=_runtime_env("BASE_URL")) if api_keys else None
+if _runtime_env("MCP_AUTH_MODE") == "google-oauth":
+    from mcp_oauth import build_google_mcp_auth
+
+    auth = build_google_mcp_auth("slack-mcp")
+else:
+    auth = StaticApiKeyVerifier(api_keys=api_keys, base_url=_runtime_env("BASE_URL")) if api_keys else None
 server = FastMCP(name="slack-mcp", auth=auth)
 mcp = server
 

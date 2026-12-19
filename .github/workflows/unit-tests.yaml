@@ -35,7 +35,7 @@ jobs:
         run: uv run python -m compileall tests server.py slack_native.py scripts/run_server.py backend_runtime.py
 
       - name: Run offline verification
-        run: uv run python -m unittest tests.test_runtime_config tests.test_publish_surface -v
+        run: uv run python -m unittest tests.test_runtime_config tests.test_publish_surface tests.test_mcp_oauth_contract -v
 
       - name: Run live harness tests
         if: ${{ env.SLACK_MCP_XOXC_TOKEN != '' && env.SLACK_MCP_XOXD_TOKEN != '' }}
